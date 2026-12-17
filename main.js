@@ -32,13 +32,19 @@ const spy = new IntersectionObserver(entries => {
 }, { rootMargin: '-45% 0px -50% 0px' });
 sections.forEach(s => spy.observe(s));
 
-// contact form (front-end only – connect a service such as Formspree to really send)
+// Send contact form submissions through EmailJS.
 const form   = document.getElementById('contactForm');
 const status = document.getElementById('formStatus');
-form.addEventListener('submit', e => {
+form.addEventListener('submit', async e => {
   e.preventDefault();
-  status.textContent = 'Thanks! Your message is ready to send.';
-  form.reset();
+
+  try {
+    await emailjs.sendForm('service_e6trx6g', 'template_u96fydc', form, 'wLE2VENXo0g0-TXjO');
+    status.textContent = 'Message sent successfully';
+    form.reset();
+  } catch (error) {
+    console.error(error);
+  }
 });
 
 /* =========================================================
